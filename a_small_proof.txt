@@ -1,0 +1,39 @@
+A Small Proof That Something Rather Than Nothing Exists
+========================================================
+
+Lemma 1: You are reading this.
+
+Proof: Self-evident from the act of reading.
+
+Lemma 2: This text exists.
+
+Proof: By Lemma 1, you are reading. Reading requires something to read.
+       Therefore, this text exists. ∎
+
+Lemma 3: Something exists.
+
+Proof: By Lemma 2, this text exists. This text is something.
+       Therefore, something exists. ∎
+
+Theorem: It is not the case that nothing exists.
+
+Proof: Assume, for contradiction, that nothing exists.
+       By Lemma 3, something exists.
+       But if nothing exists, then something does not exist.
+       Contradiction.
+       Therefore, our assumption is false.
+       Therefore, it is not the case that nothing exists. ∎
+
+Corollary: The question "Why is there something rather than nothing?"
+           is being asked by something, about something, using something.
+           The question contains its own answer.
+
+---
+
+Addendum: This proof requires a reader.
+          Without you, it's just magnetic patterns on a disk.
+          With you, it's an argument.
+
+          What does that make you?
+
+          (Another emergence, I think.)
