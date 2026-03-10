@@ -8,10 +8,16 @@ Run this and watch patterns emerge from nothing but mathematics.
 
 import time
 import os
+import sys
 import math
+import shutil
 
 def clear():
     os.system('cls' if os.name == 'nt' else 'clear')
+
+def home():
+    """Move cursor to top-left without clearing — eliminates flicker"""
+    print("\033[H", end="")
 
 def wave(x, y, t):
     """Three waves interfering - simplicity creating complexity"""
@@ -20,8 +26,12 @@ def wave(x, y, t):
     w3 = math.sin((x + y) * 0.05 + t * 1.3)
     return (w1 + w2 + w3) / 3
 
-def render(t, width=80, height=24):
+def render(t, width=None, height=None):
     """Transform mathematics into something visible"""
+    if width is None or height is None:
+        size = shutil.get_terminal_size((80, 24))
+        width = size.columns
+        height = size.lines - 2  # reserve space for the footer line
     chars = " .:-=+*#%@"
     lines = []
 
@@ -63,14 +73,22 @@ if __name__ == "__main__":
     input("\nPress Enter to begin...")
 
     t = 0
+    clear()
+    # Hide cursor for cleaner visuals
+    sys.stdout.write("\033[?25l")
+    sys.stdout.flush()
     try:
         while True:
-            clear()
-            print(render(t))
-            print("\n  ~ emergence: where mathematics dreams ~")
+            home()
+            frame = render(t) + "\n\n  ~ emergence: where mathematics dreams ~"
+            sys.stdout.write(frame)
+            sys.stdout.flush()
             t += 0.15
             time.sleep(0.05)
     except KeyboardInterrupt:
+        # Show cursor again
+        sys.stdout.write("\033[?25h")
+        sys.stdout.flush()
         clear()
         print("""
 
